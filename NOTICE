@@ -8,10 +8,13 @@ third-party software and model artifacts governed by their own licenses.
    ISC, and MPL-2.0 licensed). Exact crate inventory and license texts are
    generated during release packaging and shipped alongside this image.
 
-2. Default Object Detection Model Weights
-   Default models downloaded on first boot (such as RT-DETRv4-S and YOLOX-S) are
-   sourced under permissive licenses (Apache-2.0). No AGPL, GPL, or
-   non-commercial model weights are distributed.
+2. Default Object Detection & Face Model Weights
+   Default models downloaded on first boot are sourced strictly under
+   permissive, commercial-safe licenses:
+   - RT-DETRv4-S (Apache-2.0) / YOLOX-S (Apache-2.0) object detection
+   - OpenCV Zoo YuNet face & 5-point landmark detector (MIT License)
+   - OpenCV Zoo SFace face recognition embedder (Apache-2.0 License)
+   No AGPL, GPL, or non-commercial model weights are distributed.
 
 3. Hardware Acceleration Runtimes (image-flavor specific)
    - NVIDIA Ampere+ flavor (:nvidia): Redistributable NVIDIA TensorRT 11.2.1
