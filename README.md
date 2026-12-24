@@ -26,7 +26,7 @@ This repository hosts **documentation, the mdBook guide, issue tracking, and com
 | **Linux Docker** (`ghcr.io/xnorpx/keeppeek-plus`) | **Free** | **Inference only** (no camera viewer) | **Web GUI** (plus HTTP API and optional MCP tuning endpoint) |
 | **Other platforms** (non-Linux) | **Paid** | **Viewer + inference** built in | **Native GUI** |
 
-> **No software video codecs.** Every image requires a supported GPU with hardware H.264 and H.265 decode. No generic or CPU-only image is provided. Images contain zero FFmpeg, zero `libx264`/`libx265`, zero OpenH264, zero `.onnx` files, and zero ONNX Runtime libraries.
+> **No software video codecs.** Every image requires a supported GPU with hardware H.264 and H.265 decode. No generic or CPU-only image is provided. Images contain zero FFmpeg, zero `libx264`/`libx265`, and zero OpenH264.
 
 ---
 
