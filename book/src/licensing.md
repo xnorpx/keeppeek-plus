@@ -4,7 +4,7 @@
 
 KeepPeek+ Linux Docker container images (`ghcr.io/xnorpx/keeppeek-plus`) are proprietary, closed-source, **inference-only** binaries (no camera viewer, web GUI) offered **free of charge** for anyone to use with **[KeepPeek](https://github.com/xnorpx/keeppeek)**.
 
-KeepPeek+ on other platforms (non-Linux) includes both a **camera viewer and inference** in a **native GUI** and is **paid software** (not covered by the freeware Linux Docker grant).
+KeepPeek+ on other platforms (non-Linux) includes both a **camera viewer and inference** in a **native GUI** and requires a **subscription** (not covered by the freeware Linux Docker grant).
 
 The full license and third-party notices ship inside every image at:
 

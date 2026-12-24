@@ -9,7 +9,7 @@ Each Linux container decodes H.264 and H.265 video directly on your GPU and runs
 | Platform | Price | Included Features | Interface |
 |---|---|---|---|
 | **Linux Docker** (`ghcr.io/xnorpx/keeppeek-plus`) | **Free** | **Inference only** (no camera viewer) | **Web GUI** (plus HTTP API and optional MCP tuning endpoint) |
-| **Other platforms** (non-Linux) | **Paid** | **Viewer + inference** built in | **Native GUI** |
+| **Other platforms** (non-Linux) | **Subscription** | **Viewer + inference** built in | **Native GUI** |
 
 ## Design principles
 
