@@ -13,7 +13,7 @@ third-party software and model artifacts governed by their own licenses.
    permissive, commercial-safe licenses:
    - RT-DETRv4-S (Apache-2.0) / YOLOX-S (Apache-2.0) object detection
    - OpenCV Zoo YuNet face & 5-point landmark detector (MIT License)
-   - OpenCV Zoo SFace face recognition embedder (Apache-2.0 License)
+   - fal.ai AuraFace-v1 face recognition embedder (Apache-2.0 License)
    No AGPL, GPL, or non-commercial model weights are distributed.
 
 3. Hardware Acceleration Runtimes (image-flavor specific)
