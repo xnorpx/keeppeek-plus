@@ -1,0 +1,38 @@
+name: Hardware compatibility report
+description: Report a tested GPU result or request support for a GPU target.
+title: "[Hardware]: "
+labels:
+  - hardware
+body:
+  - type: dropdown
+    id: vendor
+    attributes:
+      label: GPU vendor / image tag
+      options:
+        - "NVIDIA Ampere+ (:nvidia)"
+        - "NVIDIA Legacy (:nvidia-legacy)"
+        - "Intel (:intel)"
+        - "AMD (:amd)"
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Report type
+      options:
+        - "Confirmed working"
+        - "Failed to start / decode / infer"
+        - "Request support for unlisted GPU target"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: GPU and system details
+      placeholder: |
+        Exact GPU model / APU / CPU:
+        Compute capability (NVIDIA SM) or AMD gfx ID:
+        Host OS, kernel, and driver version:
+        Observed `--preflight` output or error:
+    validations:
+      required: true

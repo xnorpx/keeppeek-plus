@@ -1,0 +1,40 @@
+KeepPeek+ Proprietary Freeware Binary License
+
+Copyright (c) 2026 KeepPeek Authors. All rights reserved.
+
+1. Grant of Use (Freeware — Linux Docker Inference-Only Edition)
+   You are granted a non-exclusive, royalty-free, revocable license to download,
+   install, and run the official unmodified KeepPeek+ Linux Docker container
+   images published to ghcr.io/xnorpx/keeppeek-plus (inference-only, no camera
+   viewer, web GUI) solely for local video analytics paired with KeepPeek.
+   KeepPeek+ native GUI applications on other platforms (viewer + inference)
+   are paid software and are not covered by this freeware grant.
+
+2. Restrictions
+   Except as expressly permitted by applicable law or by the licenses of
+   bundled third-party open-source components (see NOTICE):
+   - You may not redistribute, resell, sublicense, or mirror the proprietary
+     KeepPeek+ binaries or container images as a standalone product.
+   - You may not reverse engineer, decompile, disassemble, or attempt to derive
+     the source code of the proprietary KeepPeek+ binaries.
+   - You may not remove or alter proprietary or third-party license notices.
+
+3. Hardware Video Codecs Disclaimer
+   KeepPeek+ does NOT bundle, distribute, or license any software H.264/AVC
+   or H.265/HEVC decoder or encoder. Hardware video decoding relies exclusively
+   on the GPU hardware and drivers provided on your host system (NVIDIA NVDEC,
+   Intel oneVPL/VA-API, or AMD ROCm rocDecode/VA-API). No generic or CPU-only
+   image is provided.
+
+4. Third-Party Components
+   Third-party libraries, vendor runtime components, and open-source model
+   weights included in official images remain governed by their respective
+   licenses as summarized in the accompanying NOTICE file.
+
+5. Disclaimer of Warranty and Limitation of Liability
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER
+   LIABILITY ARISING FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE
+   USE OF THE SOFTWARE.

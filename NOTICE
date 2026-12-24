@@ -1,0 +1,37 @@
+KeepPeek+ — Third-Party Notices
+
+This container image includes the proprietary KeepPeek+ binary alongside
+third-party software and model artifacts governed by their own licenses.
+
+1. Rust Dependencies
+   Built from open-source Rust crates (primarily MIT, Apache-2.0, BSD-2/3-Clause,
+   ISC, and MPL-2.0 licensed). Exact crate inventory and license texts are
+   generated during release packaging and shipped alongside this image.
+
+2. Default Object Detection Model Weights
+   Default models downloaded on first boot (such as RT-DETRv4-S and YOLOX-S) are
+   sourced under permissive licenses (Apache-2.0). No AGPL, GPL, or
+   non-commercial model weights are distributed.
+
+3. Hardware Acceleration Runtimes (image-flavor specific)
+   - NVIDIA Ampere+ flavor (:nvidia): Redistributable NVIDIA TensorRT 11.2.1
+     Lean, CUDA runtime, and nvJPEG runtime libraries (zero NVRTC, zero full
+     TensorRT) governed by the NVIDIA Software License Agreement / CUDA EULA.
+     Host driver libraries (libcuda.so.1, libnvcuvid.so.1) are mounted from the
+     user's host via NVIDIA Container Toolkit.
+   - NVIDIA Legacy flavor (:nvidia-legacy): Redistributable NVIDIA CUDA runtime
+     and nvJPEG runtime libraries with precompiled pure-PTX kernels (zero
+     TensorRT, zero NVRTC, zero cuBLAS) governed by the CUDA EULA. Host driver
+     libraries (libcuda.so.1, libnvcuvid.so.1) are mounted from the user's host
+     via NVIDIA Container Toolkit.
+   - Intel flavor (:intel): Intel oneVPL, Intel Media Driver, Intel Compute
+     Runtime, and OpenVINO GPU-only runtime libraries governed by their
+     respective MIT / Apache-2.0 / Intel license terms.
+   - AMD flavor (:amd): AMD ROCm HIP runtime, HSA runtime, rocDecode, and Mesa
+     VA-API libraries with precompiled HIP kernels (zero MIGraphX, zero MIOpen,
+     zero rocBLAS) governed by their respective MIT / Apache-2.0 / AMD license
+     terms.
+
+4. No Software H.264 / H.265 Codecs
+   This image contains no FFmpeg, libavcodec, libx264, libx265, OpenH264,
+   libde265, libkvazaar, or GStreamer software codec plugins.

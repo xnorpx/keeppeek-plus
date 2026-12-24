@@ -1,0 +1,63 @@
+name: Bug report
+description: Report a reproducible bug in a KeepPeek+ Linux GPU container image.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## GitHub Issues are for KeepPeek+ container bugs
+
+        For setup questions and troubleshooting, use [Discussions (Q&A)](https://github.com/xnorpx/keeppeek-plus/discussions/categories/q-a) or the [KeepPeek Discord](https://discord.gg/sNxh3qJweK).
+        For NVR recording, camera ingest, WebRTC, or HomeKit bugs, report them on [xnorpx/keeppeek](https://github.com/xnorpx/keeppeek/issues).
+
+        **Never post tokens, camera URLs, credentials, or private media.**
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and did not find this bug.
+          required: true
+        - label: I removed all tokens, passwords, camera URLs, and private addresses.
+          required: true
+        - label: I verified my GPU appears in the Hardware Support table.
+          required: true
+  - type: dropdown
+    id: image-tag
+    attributes:
+      label: Container image tag
+      options:
+        - "ghcr.io/xnorpx/keeppeek-plus:nvidia"
+        - "ghcr.io/xnorpx/keeppeek-plus:nvidia-legacy"
+        - "ghcr.io/xnorpx/keeppeek-plus:intel"
+        - "ghcr.io/xnorpx/keeppeek-plus:amd"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug description
+      description: Describe what fails and how to reproduce it.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Hardware and environment
+      placeholder: |
+        Image digest (sha256:...):
+        GPU model (and AMD gfx ID if applicable):
+        Host OS and kernel version:
+        Driver / ROCm / NVIDIA Container Toolkit version:
+        Docker version:
+    validations:
+      required: true
+  - type: textarea
+    id: preflight-output
+    attributes:
+      label: "`--preflight` output and sanitized logs"
+      render: shell
+    validations:
+      required: true

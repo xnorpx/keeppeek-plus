@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ask a question or get setup help
+    url: https://github.com/xnorpx/keeppeek-plus/discussions/new?category=q-a
+    about: Troubleshooting, Docker Compose, and GPU passthrough help for KeepPeek+.
+  - name: Suggest a feature or improvement
+    url: https://github.com/xnorpx/keeppeek-plus/discussions/new?category=ideas
+    about: Propose enhancements for KeepPeek+ containers or documentation.
+  - name: Report an open-source KeepPeek NVR bug
+    url: https://github.com/xnorpx/keeppeek/issues
+    about: Issues with recording, cameras, WebRTC viewer, HomeKit, or Home Assistant belong in xnorpx/keeppeek.
+  - name: Join the KeepPeek Discord
+    url: https://discord.gg/sNxh3qJweK
+    about: Community chat for KeepPeek and KeepPeek+.

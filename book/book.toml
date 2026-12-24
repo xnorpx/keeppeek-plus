@@ -1,0 +1,16 @@
+[book]
+authors = ["Marcus Asteborg"]
+language = "en"
+src = "src"
+title = "The KeepPeek+ Book"
+
+[preprocessor]
+
+[preprocessor.mermaid]
+command = "mdbook-mermaid"
+
+[output]
+
+[output.html]
+git-repository-url = "https://github.com/xnorpx/keeppeek-plus"
+edit-url-template = "https://github.com/xnorpx/keeppeek-plus/edit/main/book/{path}"
