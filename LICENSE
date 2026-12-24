@@ -24,7 +24,10 @@ Copyright (c) 2026 KeepPeek Authors. All rights reserved.
    or H.265/HEVC decoder or encoder. Hardware video decoding relies exclusively
    on the GPU hardware and drivers provided on your host system (NVIDIA NVDEC,
    Intel oneVPL/VA-API, or AMD ROCm rocDecode/VA-API). No generic or CPU-only
-   image is provided.
+   image is provided. For software-only decoding, use the KeepPeek Python
+   object detection example
+   (https://github.com/xnorpx/keeppeek/tree/main/examples/object_detection_service)
+   and install software decoders yourself on your own machine.
 
 4. Third-Party Components
    Third-party libraries, vendor runtime components, and open-source model

@@ -2,6 +2,8 @@
 
 All KeepPeek+ images target **`linux/amd64`** only and require hardware H.264 and H.265 GPU decode. No generic or CPU-only image is provided, and no `:latest` tag exists.
 
+If you need software-only / CPU decoding, use the [KeepPeek Python object detection example](https://github.com/xnorpx/keeppeek/tree/main/examples/object_detection_service) and install software decoders yourself on your own machine.
+
 ## Overview matrix
 
 | Tag | Architecture / Minimum | Decode + Inference Stack | Approximate Image Size |

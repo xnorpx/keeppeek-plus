@@ -24,6 +24,8 @@ KeepPeek+ does **not** bundle, distribute, or license any software H.264/AVC or 
 
 Hardware video decoding runs exclusively through your host GPU and vendor drivers (NVIDIA NVDEC, Intel oneVPL/VA-API, or AMD ROCm `rocDecode`/VA-API).
 
+If you need software-only / CPU decoding, use the [KeepPeek Python object detection example](https://github.com/xnorpx/keeppeek/tree/main/examples/object_detection_service) and install software decoders yourself on your own machine.
+
 ## KeepPeek NVR Licensing
 
 The companion **[KeepPeek](https://github.com/xnorpx/keeppeek)** NVR remains open source under **`AGPL-3.0-only`**, with its public WebRTC/protobuf/HTTP API under the **`MIT`** license.
