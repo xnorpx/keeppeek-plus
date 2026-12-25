@@ -4,7 +4,7 @@
 
 KeepPeek+ Linux Docker container images (`ghcr.io/xnorpx/keeppeek-plus`) are proprietary, closed-source, **inference-only** binaries (no camera viewer, web GUI) offered **free of charge** for anyone to use with **[KeepPeek](https://github.com/xnorpx/keeppeek)**.
 
-KeepPeek+ on other platforms (non-Linux) includes both a **camera viewer and inference** in a **native GUI** and requires a **subscription** (not covered by the freeware Linux Docker grant).
+KeepPeek+ native apps on other platforms (macOS and iOS coming soon; Windows and Android if there is demand) include a native viewer and push notifications (plus built-in local inference on macOS) and require a **subscription** to cover ongoing app development, code signing/notarization, and push notification relay costs. They are not covered by the freeware Linux Docker grant. Any developer can build their own push notification bridge or native app against KeepPeek's [MIT-licensed public API](https://github.com/xnorpx/keeppeek/tree/main/api).
 
 The full license and third-party notices ship inside every image at:
 
