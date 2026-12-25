@@ -23,11 +23,11 @@ This repository hosts **documentation, the mdBook guide, issue tracking, and com
 
 | Platform | Web UI ([KeepPeek](https://github.com/xnorpx/keeppeek)) | KeepPeek+ (AI Inference / Native App) |
 |---|---|---|
-| **Linux** | **Free & open source** (`AGPL-3.0-only`) — optimized for local LAN previews | **Free** closed-source GPU Docker container (`ghcr.io/xnorpx/keeppeek-plus`) — inference only (no camera viewer), managed via Web GUI, HTTP API, and optional MCP tuning endpoint |
-| **macOS** | **Free & open source** — optimized for local LAN previews | **Coming soon** (*subscription*) — native app with viewer, push notifications, and built-in local inference |
-| **iOS** | **Free & open source** — optimized for local LAN previews | **Coming soon** (*subscription*) — native app with viewer and push notifications |
-| **Windows** | **Free & open source** — optimized for local LAN previews | **If there is demand** (*subscription* if built) — upvote or share interest in [Discussions](https://github.com/xnorpx/keeppeek-plus/discussions) |
-| **Android** | **Free & open source** — optimized for local LAN previews | **If there is demand** (*subscription* if built) — upvote or share interest in [Discussions](https://github.com/xnorpx/keeppeek-plus/discussions) |
+| **Linux** | **Free & open source** (`AGPL-3.0-only`) — optimized for local LAN previews | **Free** closed-source GPU Docker container (`ghcr.io/xnorpx/keeppeek-plus`) — inference only (no camera viewer), managed via Web GUI, HTTP API, and optional MCP tuning endpoint · [Feedback & hardware (#1)](https://github.com/xnorpx/keeppeek-plus/discussions/1) |
+| **macOS** | **Free & open source** — optimized for local LAN previews | **Coming soon** (*subscription*) — native app with viewer, push notifications, and built-in local inference · [Feedback & interest (#2)](https://github.com/xnorpx/keeppeek-plus/discussions/2) |
+| **iOS** | **Free & open source** — optimized for local LAN previews | **Coming soon** (*subscription*) — native app with viewer and push notifications · [Feedback & interest (#3)](https://github.com/xnorpx/keeppeek-plus/discussions/3) |
+| **Windows** | **Free & open source** — optimized for local LAN previews | **If there is demand** (*subscription* if built) — upvote or share interest in [Discussion #4](https://github.com/xnorpx/keeppeek-plus/discussions/4) |
+| **Android** | **Free & open source** — optimized for local LAN previews | **If there is demand** (*subscription* if built) — upvote or share interest in [Discussion #5](https://github.com/xnorpx/keeppeek-plus/discussions/5) |
 
 ### Why native apps require a subscription (and how to build your own)
 
