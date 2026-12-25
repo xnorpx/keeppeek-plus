@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-6328e9b1.js";
+            window.path_to_searchindex_js = "searchindex-8930ef7a.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-e0dadeb5.js"></script>
@@ -187,14 +187,25 @@
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th>Platform</th><th>Price</th><th>Included Features</th><th>Interface</th></tr>
+<tr><th>Platform</th><th>Web UI (<a href="https://github.com/xnorpx/keeppeek">KeepPeek</a>)</th><th>KeepPeek+ (AI Inference / Native App)</th></tr>
 </thead>
 <tbody>
-<tr><td><strong>Linux Docker</strong> (<code>ghcr.io/xnorpx/keeppeek-plus</code>)</td><td><strong>Free</strong></td><td><strong>Inference only</strong> (no camera viewer)</td><td><strong>Web GUI</strong> (plus HTTP API and optional MCP tuning endpoint)</td></tr>
-<tr><td><strong>Other platforms</strong> (non-Linux)</td><td><strong>Subscription</strong></td><td><strong>Viewer + inference</strong> built in</td><td><strong>Native GUI</strong></td></tr>
+<tr><td><strong>Linux</strong></td><td><strong>Free &amp; open source</strong> (<code>AGPL-3.0-only</code>) — optimized for local LAN previews</td><td><strong>Free</strong> closed-source GPU Docker container (<code>ghcr.io/xnorpx/keeppeek-plus</code>) — inference only (no camera viewer), managed via Web GUI, HTTP API, and optional MCP tuning endpoint</td></tr>
+<tr><td><strong>macOS</strong></td><td><strong>Free &amp; open source</strong> — optimized for local LAN previews</td><td><strong>Coming soon</strong> (<em>subscription</em>) — native app with viewer, push notifications, and built-in local inference</td></tr>
+<tr><td><strong>iOS</strong></td><td><strong>Free &amp; open source</strong> — optimized for local LAN previews</td><td><strong>Coming soon</strong> (<em>subscription</em>) — native app with viewer and push notifications</td></tr>
+<tr><td><strong>Windows</strong></td><td><strong>Free &amp; open source</strong> — optimized for local LAN previews</td><td><strong>If there is demand</strong> (<em>subscription</em> if built) — upvote or share interest in <a href="https://github.com/xnorpx/keeppeek-plus/discussions">Discussions</a></td></tr>
+<tr><td><strong>Android</strong></td><td><strong>Free &amp; open source</strong> — optimized for local LAN previews</td><td><strong>If there is demand</strong> (<em>subscription</em> if built) — upvote or share interest in <a href="https://github.com/xnorpx/keeppeek-plus/discussions">Discussions</a></td></tr>
 </tbody>
 </table>
 </div>
+<h3 id="why-native-apps-require-a-subscription-and-how-to-build-your-own"><a class="header" href="#why-native-apps-require-a-subscription-and-how-to-build-your-own">Why native apps require a subscription (and how to build your own)</a></h3>
+<p>The subscription is straightforwardly there to cover the real ongoing costs of shipping native apps: developing and maintaining separate platform codebases, platform developer accounts, code signing and notarization, and running the push notification relay infrastructure.</p>
+<p>There is zero lock-in:</p>
+<ul>
+<li><strong><a href="https://github.com/xnorpx/keeppeek">KeepPeek</a></strong> (NVR server + local-LAN-optimized Web UI) remains <strong>free and open source</strong> (<code>AGPL-3.0-only</code>).</li>
+<li><strong>KeepPeek+ Linux GPU Docker containers</strong> remain <strong>free</strong> to pull and run locally.</li>
+<li>Any developer is welcome to build and host their own <strong>push notification bridge</strong> or <strong>native app</strong> directly against KeepPeek’s <strong><a href="https://github.com/xnorpx/keeppeek/tree/main/api">MIT-licensed public API</a></strong>.</li>
+</ul>
 <h2 id="design-principles"><a class="header" href="#design-principles">Design principles</a></h2>
 <ul>
 <li><strong>Free inference-only Linux containers:</strong> Download and run the official images at no cost for local video analytics paired with KeepPeek. Use KeepPeek’s web viewer for live and recorded video.</li>
