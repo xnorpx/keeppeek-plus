@@ -1,0 +1,79 @@
+name: Security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  workflow-security:
+    name: Workflow Security
+    if: >-
+      github.repository == 'xnorpx/keeppeek-plus' &&
+      ((github.actor == 'xnorpx' && github.triggering_actor == 'xnorpx') ||
+       (github.event_name == 'pull_request' &&
+        github.actor == 'dependabot[bot]' &&
+        (github.triggering_actor == 'dependabot[bot]' || github.triggering_actor == 'xnorpx') &&
+        github.event.pull_request.user.login == 'dependabot[bot]')) &&
+      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == 'xnorpx/keeppeek-plus')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Verify workflow hardening boundaries
+        run: |
+          python - <<'PY'
+          import pathlib, re, sys
+          workflows = sorted(pathlib.Path('.github/workflows').glob('*.yml'))
+          assert len(workflows) >= 3, 'expected at least 3 workflows'
+          sha_pin = re.compile(r'^\s*-?\s*uses:\s*[^@\s]+@[0-9a-f]{40}(?:\s+#.*)?$')
+          any_uses = re.compile(r'^\s*-?\s*uses:\s*(.+)$')
+          for wf in workflows:
+              text = wf.read_text(encoding='utf-8')
+              assert 'permissions:\n  contents: read' in text, f'{wf.name}: missing read-only top-level permissions'
+              assert "github.repository == 'xnorpx/keeppeek-plus'" in text, f'{wf.name}: missing repository pin'
+              assert "github.actor == 'xnorpx'" in text, f'{wf.name}: missing actor pin'
+              assert "github.triggering_actor == 'xnorpx'" in text, f'{wf.name}: missing triggering_actor pin'
+              if 'pull_request:' in text:
+                  assert "github.event.pull_request.head.repo.full_name == 'xnorpx/keeppeek-plus'" in text, f'{wf.name}: missing fork PR block'
+              for line in text.splitlines():
+                  if any_uses.match(line):
+                      assert sha_pin.match(line), f'{wf.name}: unpinned action {line.strip()}'
+          print(f'Verified {len(workflows)} hardened workflows.')
+          PY
+
+  dependency-review:
+    name: Dependency Review
+    if: >-
+      github.repository == 'xnorpx/keeppeek-plus' &&
+      github.event_name == 'pull_request' &&
+      ((github.actor == 'xnorpx' && github.triggering_actor == 'xnorpx') ||
+       (github.actor == 'dependabot[bot]' &&
+        (github.triggering_actor == 'dependabot[bot]' || github.triggering_actor == 'xnorpx') &&
+        github.event.pull_request.user.login == 'dependabot[bot]')) &&
+      github.event.pull_request.head.repo.full_name == 'xnorpx/keeppeek-plus'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5
+        with:
+          fail-on-severity: moderate
+          # Dependabot pull_request runs receive a read-only GITHUB_TOKEN that cannot comment on PRs.
+          comment-summary-in-pr: ${{ github.actor == 'dependabot[bot]' && 'never' || 'always' }}

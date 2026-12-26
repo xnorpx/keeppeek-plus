@@ -7,9 +7,11 @@ on:
       - main
 
 permissions:
-  contents: write
-  pages: write
-  id-token: write
+  contents: read
+
+concurrency:
+  group: deploy-pages
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -19,10 +21,17 @@ jobs:
       github.actor == 'xnorpx' &&
       github.triggering_actor == 'xnorpx'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
 
     steps:
       - name: Checkout the repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       - name: Install mdBook and Mermaid
         run: |
           mdbook_archive=mdbook-v0.5.4-x86_64-unknown-linux-gnu.tar.gz
