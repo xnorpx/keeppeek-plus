@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4bac37d6.js";
+            window.path_to_searchindex_js = "searchindex-d3f112c1.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-e0dadeb5.js"></script>
@@ -214,12 +214,25 @@
 <tr><td><code>KEEPPEEK_PLUS_DEFAULT_MODEL</code></td><td>Flavor default</td><td>Path to default native model file</td></tr>
 <tr><td><code>KEEPPEEK_PLUS_DEFAULT_MODEL_SHA256</code></td><td>Flavor default</td><td>Required SHA-256 hash of the default model file</td></tr>
 <tr><td><code>KEEPPEEK_PLUS_DEFAULT_MODEL_URL</code></td><td>Flavor default</td><td>First-boot download URL (skipped if file exists)</td></tr>
+<tr><td><code>KEEPPEEK_PLUS_SCENE_ENABLED</code></td><td><code>1</code></td><td>Set to <code>0</code> to disable scene description VLM completely (zero downloads)</td></tr>
+<tr><td><code>KEEPPEEK_PLUS_SCENE_DISABLED</code></td><td><code>0</code></td><td>Set to <code>1</code> to disable scene description VLM completely (zero downloads)</td></tr>
+<tr><td><code>KEEPPEEK_PLUS_SCENE_PRESET</code></td><td><code>smolvlm2-500m</code></td><td>Scene VLM preset: <code>smolvlm2-500m</code> (Apache-2.0), <code>smolvlm2-2.2b</code> (Apache-2.0), <code>lfm3-vl-2b</code> (opt-in, LFM Open License v1.0), or <code>none</code></td></tr>
+<tr><td><code>KEEPPEEK_PLUS_ACCEPT_LFM_OPEN_LICENSE_UNDER_10M</code></td><td><code>0</code></td><td>Required (<code>1</code>) to download/load <code>lfm3-vl-2b</code>; confirms eligibility under LFM Open License v1.0 (<code>&lt;$10,000,000</code> USD annual gross revenue, non-profit, research, or separate Liquid AI license)</td></tr>
+<tr><td><code>KEEPPEEK_PLUS_SCENE_ALLOW_LOW_VRAM</code></td><td><code>0</code></td><td>Set to <code>1</code> to bypass the recommended <code>6 GiB</code> GPU VRAM check for <code>lfm3-vl-2b</code></td></tr>
+<tr><td><code>KEEPPEEK_PLUS_SCENE_SKIP_KNOWN_FACES</code></td><td><code>1</code></td><td>Skip free-form scene captions when a face is confidently recognized</td></tr>
+<tr><td><code>KEEPPEEK_PLUS_SCENE_FACE_FALLBACK</code></td><td>Preset default</td><td>Verify borderline/unknown person faces with the scene VLM (<code>1</code> by default for <code>lfm3-vl-2b</code>, <code>0</code> for <code>smolvlm2-*</code>)</td></tr>
+<tr><td><code>KEEPPEEK_PLUS_SCENE_FACE_FALLBACK_THRESHOLD</code></td><td><code>0.58</code></td><td>Trigger VLM face verification when the faster face matcher’s confidence is below this threshold</td></tr>
+<tr><td><code>KEEPPEEK_PLUS_SCENE_FACE_FALLBACK_MIN_CONFIDENCE</code></td><td><code>0.75</code></td><td>Minimum VLM confidence required to promote a fallback face verification match to <code>Known</code></td></tr>
 <tr><td><code>KEEPPEEK_PLUS_MCP_ENABLED</code></td><td><code>0</code></td><td>Set to <code>1</code> to enable the opaque tuning MCP endpoint (<code>POST /mcp</code>)</td></tr>
 <tr><td><code>KEEPPEEK_PLUS_MCP_TOKEN</code></td><td>—</td><td>Dedicated MCP bearer token (isolated from admin token)</td></tr>
 <tr><td><code>KEEPPEEK_PLUS_MCP_AUTO_TOKEN</code></td><td><code>0</code></td><td>Set to <code>1</code> to generate a mode-<code>0600</code> <code>mcp-token</code> beside config</td></tr>
 </tbody>
 </table>
 </div>
+<h2 id="optional-lfm3-vl-2b--face-verification-fallback"><a class="header" href="#optional-lfm3-vl-2b--face-verification-fallback">Optional LFM3-VL-2B &amp; Face Verification Fallback</a></h2>
+<p>By default, KeepPeek+ uses the Apache-2.0 <code>SmolVLM2-500M-Video-Instruct</code> model for scene descriptions. To disable scene description in deployment with zero downloads, set <code>KEEPPEEK_PLUS_SCENE_ENABLED=0</code> (or <code>KEEPPEEK_PLUS_SCENE_DISABLED=1</code> / <code>KEEPPEEK_PLUS_SCENE_PRESET=none</code>).</p>
+<p><code>LiquidAI/LFM3-VL-2B</code> is an <strong>opt-in, not bundled</strong> alternative governed by the <strong>LFM Open License v1.0</strong> (<a href="https://huggingface.co/LiquidAI/LFM3-VL-2B/blob/main/LICENSE">LICENSE</a>), which permits free personal, non-profit, research, and commercial use below <strong>$10,000,000 USD annual gross revenue</strong> (organizations at or above $10M require a separate commercial license from Liquid AI). It is never downloaded or loaded unless both <code>KEEPPEEK_PLUS_SCENE_PRESET=lfm3-vl-2b</code> and <code>KEEPPEEK_PLUS_ACCEPT_LFM_OPEN_LICENSE_UNDER_10M=1</code> are set on a GPU with at least <strong>6 GiB VRAM</strong> (override with <code>KEEPPEEK_PLUS_SCENE_ALLOW_LOW_VRAM=1</code>).</p>
+<p>When <code>lfm3-vl-2b</code> is enabled, it also acts by default as a low-confidence face verification fallback: borderline matches below <code>KEEPPEEK_PLUS_SCENE_FACE_FALLBACK_THRESHOLD</code> (default <code>0.58</code>) or unknown person detections are checked against enrolled reference photos, while high-confidence matches bypass the VLM entirely.</p>
 <h2 id="air-gapped-operation"><a class="header" href="#air-gapped-operation">Air-gapped operation</a></h2>
 <p>On first boot, KeepPeek+ downloads its default native model into <code>/models</code> and verifies the SHA-256 digest before moving it into place. If the expected file already exists in <code>/models</code>, no download occurs.</p>
 <p>To run offline, pre-populate <code>/models</code> with the exact model file matching <code>KEEPPEEK_PLUS_DEFAULT_MODEL</code> and <code>KEEPPEEK_PLUS_DEFAULT_MODEL_SHA256</code>.</p>
