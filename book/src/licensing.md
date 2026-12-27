@@ -26,6 +26,14 @@ Hardware video decoding runs exclusively through your host GPU and vendor driver
 
 If you need software-only / CPU decoding, use the [KeepPeek Python object detection example](https://github.com/xnorpx/keeppeek/tree/main/examples/object_detection_service) and install software decoders yourself on your own machine.
 
+## Optional Scene VLM Licensing (`LFM3-VL-2B`)
+
+By default, KeepPeek+ uses **`HuggingFaceTB/SmolVLM2-500M-Video-Instruct`** (`Apache-2.0`) for optional scene descriptions. You can disable scene description entirely in deployment by setting `KEEPPEEK_PLUS_SCENE_ENABLED=0` (or `KEEPPEEK_PLUS_SCENE_PRESET=none`).
+
+**`LiquidAI/LFM3-VL-2B`** is supported strictly as an **opt-in, not bundled** alternative for higher-quality scene descriptions and low-confidence face recognition fallback. It is governed by the **LFM Open License v1.0** ([LICENSE](https://huggingface.co/LiquidAI/LFM3-VL-2B/blob/main/LICENSE)), which permits free personal, non-profit, research, and commercial use for organizations below **$10,000,000 USD annual gross revenue**. Organizations at or above $10M must obtain a separate commercial license from Liquid AI.
+
+KeepPeek+ never downloads or loads `LFM3-VL-2B` unless you explicitly opt in with both `KEEPPEEK_PLUS_SCENE_PRESET=lfm3-vl-2b` and `KEEPPEEK_PLUS_ACCEPT_LFM_OPEN_LICENSE_UNDER_10M=1` on hardware meeting the recommended **6 GiB GPU VRAM** threshold.
+
 ## KeepPeek NVR Licensing
 
 The companion **[KeepPeek](https://github.com/xnorpx/keeppeek)** NVR remains open source under **`AGPL-3.0-only`**, with its public WebRTC/protobuf/HTTP API under the **`MIT`** license.

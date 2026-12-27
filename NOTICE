@@ -16,6 +16,21 @@ third-party software and model artifacts governed by their own licenses.
    - fal.ai AuraFace-v1 face recognition embedder (Apache-2.0 License)
    No AGPL, GPL, or non-commercial model weights are distributed.
 
+   Scene Description & Visual Q&A VLMs:
+   - Default: HuggingFaceTB/SmolVLM2-500M-Video-Instruct (Apache-2.0 License).
+     Disable in deployment via KEEPPEEK_PLUS_SCENE_ENABLED=0 (or
+     KEEPPEEK_PLUS_SCENE_DISABLED=1 / KEEPPEEK_PLUS_SCENE_PRESET=none).
+   - Optional opt-in (NOT bundled, disabled by default): LiquidAI/LFM3-VL-2B,
+     governed by the LFM Open License v1.0
+     (https://huggingface.co/LiquidAI/LFM3-VL-2B/blob/main/LICENSE).
+     Permits free personal, non-profit, research, and commercial use below
+     $10,000,000 USD annual gross revenue; organizations at or above $10M must
+     obtain a separate commercial license from Liquid AI. Never downloaded or
+     loaded unless explicitly opted in via KEEPPEEK_PLUS_SCENE_PRESET=lfm3-vl-2b
+     and KEEPPEEK_PLUS_ACCEPT_LFM_OPEN_LICENSE_UNDER_10M=1 on hardware meeting
+     the recommended >= 6 GiB GPU VRAM threshold. Also optionally verifies
+     low-confidence face recognition matches (KEEPPEEK_PLUS_SCENE_FACE_FALLBACK).
+
 3. Hardware Acceleration Runtimes (image-flavor specific)
    - NVIDIA Ampere+ flavor (:nvidia): Redistributable NVIDIA TensorRT 11.2.1
      Lean, CUDA runtime, and nvJPEG runtime libraries (zero NVRTC, zero full
