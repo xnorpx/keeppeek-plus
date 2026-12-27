@@ -100,6 +100,22 @@ docker run --rm --device /dev/kfd --device /dev/dri \
 
 ---
 
+### Optional Scene & Face-Verification Model (`LFM3-VL-2B`)
+
+By default, KeepPeek+ uses the Apache-2.0 `SmolVLM2-500M-Video-Instruct` model for scene descriptions. You can disable scene description entirely in deployment with:
+
+- `KEEPPEEK_PLUS_SCENE_ENABLED=0` (or `KEEPPEEK_PLUS_SCENE_PRESET=none`)
+
+`LiquidAI/LFM3-VL-2B` is supported as an **opt-in, not bundled** alternative for higher-quality scene descriptions and low-confidence face recognition fallback. It is governed by the **LFM Open License v1.0** ([LICENSE](https://huggingface.co/LiquidAI/LFM3-VL-2B/blob/main/LICENSE)), which is free for personal, non-profit, research, and commercial use below **$10,000,000 USD annual gross revenue** (organizations at or above $10M require a separate license from Liquid AI).
+
+To opt in on a GPU with at least **6 GiB VRAM**:
+
+- `KEEPPEEK_PLUS_SCENE_PRESET=lfm3-vl-2b`
+- `KEEPPEEK_PLUS_ACCEPT_LFM_OPEN_LICENSE_UNDER_10M=1`
+- Optional: `KEEPPEEK_PLUS_SCENE_FACE_FALLBACK=1` (enabled by default with `lfm3-vl-2b`), `KEEPPEEK_PLUS_SCENE_FACE_FALLBACK_THRESHOLD=0.58`, `KEEPPEEK_PLUS_SCENE_FACE_FALLBACK_MIN_CONFIDENCE=0.75`
+
+---
+
 ## Optional MCP Tuning Server
 
 KeepPeek+ includes a disabled-by-default opaque tuning MCP endpoint (`POST /mcp`) so an LLM agent can adjust camera tuning knobs using coarse performance metrics. It uses a separate token isolated from admin routes and exposes no internal implementation or debugging endpoints.
